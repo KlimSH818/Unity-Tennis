@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de" dir="ltr" data-plan-state="loading">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="robots" content="noindex,nofollow"><title>Academy-Verwaltung · Unity Tennis</title>
+ <link rel="icon" href="/assets/favicon.svg">
+ <link rel="stylesheet" href="/site.css?v=11"><link rel="stylesheet" href="/academy.css?v=12">
+ <link rel="stylesheet" href="/photos.css?v=11"><link rel="stylesheet" href="/admin-v2.css?v=19">
+ <link rel="modulepreload" href="/admin-shell.mjs"><link rel="modulepreload" href="/academy-store.mjs">
+ <link rel="modulepreload" href="/planning-board.mjs">
+ <noscript><style>.plan-start-preview,.admin-connection{display:none!important}</style></noscript>
+ <script src="/runtime-config.js?v=11" defer></script>
+ <script src="/academy-copy.js?v=19" defer onerror="document.documentElement.dataset.planState='error'"></script>
+ <script type="module" src="/admin-app.mjs?v=20" onerror="document.documentElement.dataset.planState='error'"></script>
+</head>
+<body class="admin-body admin-v2"><div id="admin-app"><aside class="admin-sidebar">
+    <a href="/de/index.html" class="admin-brand"><img src="/assets/logo_01.png" alt="Unity Tennis" width="220" height="74"></a>
+    <p class="admin-wordmark">ACADEMY OS <span>BETA</span></p>
+    <nav><button data-view="planner" class="active" disabled><span aria-hidden="true">▦</span>Planung</button><button data-view="requests" disabled><span aria-hidden="true">↗</span>Buchungsanfragen</button><button data-view="overview" disabled><span aria-hidden="true">◒</span>Übersicht</button><button data-view="media" disabled><span aria-hidden="true">▧</span>Bilder &amp; Videos</button><button data-view="settings" disabled><span aria-hidden="true">⚙</span>Planungsregeln &amp; Preise</button></nav>
+    <div class="sidebar-bottom"><p>Testdaten sind mit DEMO markiert. Preise und Verfügbarkeit sind Planungswerte.</p><a href="/de/index.html">← Zur Website</a></div>
+  </aside>
+  <div class="admin-workspace">
+    <header class="admin-header">
+      <div><p class="eyebrow">UNITY TENNIS · MALLORCA</p><span>Academy-Verwaltung</span></div>
+      <div class="admin-header-actions">
+        <select id="admin-language" aria-label="Sprache der Verwaltung" disabled><option value="de" selected>Deutsch</option><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option><option value="ru">Русский</option></select>
+        <button class="button button-outline" data-signout hidden>Abmelden</button>
+        <button class="admin-icon-button" data-refresh aria-label="Planung aktualisieren" disabled>↻</button>
+        <button class="button button-green" data-new-session-global hidden>+ Neue Einheit</button>
+      </div>
+    </header>
+    <main id="admin-main">
+      <div class="admin-connection"><span class="connection-dot" aria-hidden="true"></span><span data-connection-label role="status">Tagesplan wird abgerufen …</span><span id="save-indicator" hidden></span></div>
+      <section id="admin-view">
+        <div class="plan-heading">
+    <div><p class="eyebrow">ACADEMY OS</p><h1>Planung</h1><p>Wähle einen Tag und verteile Spieler und Trainer auf die festen Plätze.</p></div>
+    <div class="plan-heading-actions">
+      <button class="plan-button" data-new-resource disabled>＋ Neuer Platz</button>
+      <button class="plan-button primary" data-new-session disabled>＋ Neue Einheit</button>
+    </div>
+  </div>
+  <div class="planner-toolbar">
+    <div class="planner-date">
+      <button data-day-shift="-1" aria-label="Vorheriger Tag" disabled>‹</button>
+      <input id="people-date" type="date" value="" aria-label="Startdatum" disabled>
+      <button data-day-shift="1" aria-label="Nächster Tag" disabled>›</button>
+      <button data-people-today disabled>Heute</button>
+    </div>
+    <div class="planner-view-switch" role="group" aria-label="Planung">
+      <button aria-pressed="true" disabled>▦ Tagesplan</button>
+      <button data-show-calendar aria-pressed="false" disabled>▤ Zeitplan</button>
+    </div>
+    <button class="plan-button pool-toggle" data-pool-toggle aria-expanded="false" disabled>☷ Spieler &amp; Trainer</button>
+  </div>
+        <div class="plan-start-preview" aria-hidden="true"><i></i><div class="people-session-grid"><div class="plan-start-card"><i></i><i></i><i></i></div><div class="plan-start-card"><i></i><i></i><i></i></div><div class="plan-start-card"><i></i><i></i><i></i></div></div></div>
+        <div class="plan-start-error" role="alert"><p>Der Tagesplan konnte nicht geladen werden.</p><a class="plan-button" href="/admin/" data-retry-plan>Erneut versuchen</a></div>
+        <noscript><p class="plan-start-note">Aktiviere JavaScript im Browser, um den Tagesplan zu öffnen.</p></noscript>
+      </section>
+    </main>
+  </div>
+  <dialog id="admin-dialog" aria-labelledby="admin-modal-title"><button class="modal-close" aria-label="Schließen">×</button><div id="admin-dialog-inner"></div></dialog></div></body>
+</html>
